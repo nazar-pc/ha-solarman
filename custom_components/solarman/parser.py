@@ -128,7 +128,7 @@ class ParameterParser:
             invalid = 1
 
         if dev := rule.get("dev"):
-            if value and (previous_value := self._previous_result.get(key)) is not None and abs(value - previous_value) > dev:
+            if value is not None and (previous_value := self._previous_result.get(key)) is not None and abs(value - previous_value) > dev:
                 invalid |= 2
             elif not invalid:
                 self._previous_result[key] = value
